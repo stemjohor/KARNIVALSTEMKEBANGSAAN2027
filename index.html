@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnival STEM Kebangsaan 2027 – Pendaftaran</title>
+<meta name="description" content="Sistem Pendaftaran Karnival STEM Generasi Madani – Peringkat Kebangsaan 2027">
+<meta property="og:title" content="Pendaftaran Karnival STEM Kebangsaan">
+<meta property="og:description" content="Daftar pasukan dan semak status penyertaan Karnival STEM Generasi Madani Peringkat Kebangsaan.">
+<style>
+  html,body{margin:0;height:100%;background:#f4f6fa;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:grid;place-items:center;color:#3d4a66;font-size:15px;text-align:center;padding:20px}
+  #wait b{display:block;margin:12px 0 4px;color:#c62828}
+  .spin{width:34px;height:34px;border:4px solid #dbe3f3;border-top-color:#c62828;border-radius:50%;animation:s 0.9s linear infinite;margin:0 auto}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a{color:#0b3d91}
+</style>
+</head>
+<body>
+<div id="wait">
+  <div>
+    <div class="spin"></div>
+    <b>Memuatkan sistem pendaftaran…</b>
+    <span id="slow" hidden>Lambat? <a id="direct" href="#" target="_blank" rel="noopener">Buka terus di sini</a></span>
+  </div>
+</div>
+<iframe id="app" title="Pendaftaran Karnival STEM Kebangsaan" allow="clipboard-write"></iframe>
+
+<script>
+  /* ====== TETAPAN: tampal URL web app Apps Script (berakhir dengan /exec) ====== */
+  const WEBAPP_URL   = 'https://script.google.com/macros/s/AKfycbzgtBgRCVFSEdl7bdnDIoaUyhocxeoYfYaZH6dd4RfKMAzqKPHQUz4MBy_yLecaJ6mrJg/exec';
+  /* URL deployment admin (akses: dalam moe-dl.edu.my). Admin dibuka di tab baharu, bukan dalam iframe. */
+  const ADMIN_URL    = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbza0D6qUrnDeZTfBZUhk93rrWB0q65kX_gFNl_DOh1g0Wbrw2WqeukY-MBv5_bgRV_W/exec?page=admin';
+
+  {
+    const q = new URLSearchParams(location.search);
+    if (q.get('page') === 'admin' || location.hash === '#admin') {
+      location.replace(ADMIN_URL);            // .../KARNIVALSTEMKEBANGSAAN2027/#admin → papan admin
+    } else {
+      const f = document.getElementById('app');
+      document.getElementById('direct').href = WEBAPP_URL;
+      f.addEventListener('load', () => { document.getElementById('wait').hidden = true; });
+      setTimeout(() => { document.getElementById('slow').hidden = false; }, 8000);
+      f.src = WEBAPP_URL;
+    }
+  }
+</script>
+<noscript><p style="padding:20px">Sila aktifkan JavaScript, atau buka sistem terus: <a href="https://script.google.com/">script.google.com</a></p></noscript>
+</body>
+</html>
